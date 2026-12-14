@@ -6,11 +6,17 @@
   const btn = $('.menu-btn'), nav = $('.nav');
   const setMenu = open => {
     nav.classList.toggle('open', open);
+    document.documentElement.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open);
     btn.textContent = open ? 'Close' : 'Menu';
   };
   btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); } });
+
+  // header: clear over the opening photo, solid once the page moves
+  const head = $('.site-header');
+  const solid = () => head.classList.toggle('solid', scrollY > 24);
+  solid(); addEventListener('scroll', solid, { passive: true });
 
   // project filters
   const filters = $$('[data-filter]');
